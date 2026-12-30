@@ -1,11 +1,15 @@
 """모든 땅에 가장 엄한 1지역 기준을 대면 몇 곳이 넘는지 2010년과 2024년을 각각 센다."""
 import collections, json, statistics as st
 from count import LIMITS, FLUORINE_NEW, load, sites, exceeded, wilson, HERE
+# 2024년 자료의 이 줄들은 경기도 시료다. 아연의 60%(469개 중 282개)가 10 mg/kg 미만인데,
+# 다른 시도에서는 0.3%(2,330개 중 6개)다. 입력이나 단위의 문제로 보여 뺀다. 까닭은 확인하지 못했다.
+ODD_ROWS = range(900, 1455)
 def over(vals, zone, fnew):
     return {n for n, v in vals.items() if v is not None and v > (FLUORINE_NEW if n == '불소' and fnew else LIMITS[n])[zone]}
-def samples(year):
+def samples(year, keep_odd=False):
     if year == 2024:
-        for r in load():
+        for i, r in enumerate(load()):
+            if i in ODD_ROWS and not keep_odd: continue
             v = {n: (float(x) if (x := r[next(k for k in r if k.startswith(n))].strip()) else None) for n in LIMITS}
             yield (r['지점명칭'], r['목적']), v, int(r['지역'].split('지역')[0][-1]) - 1
     else:

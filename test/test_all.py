@@ -20,9 +20,14 @@ class Text(unittest.TestCase):
         for a, b in pairs:
             f = lambda x: f"{100*x['strict']/x['n']:.1f}% ({x['strict']}/{x['n']})"
             self.assertIn(f(D['2010'][a]) + ' | ' + f(D['2024'][b]), t)
-        z = D['zones']['3']; self.assertEqual((z['n'], z['own'], z['strict'], round(100*z['strict_cd']/z['n'], 1)), (1087, 10, 143, 17.7))
+        z = D['zones']['3']; self.assertEqual((z['n'], z['own'], z['strict'], round(100*z['strict_cd']/z['n'], 1)), (890, 8, 129, 20.0))
 @unittest.skipUnless(RAW, '원자료 없음')
 class Raw(unittest.TestCase):
+    def test_odd_rows_are_the_odd_ones(self):
+        rows = count.load(); low = lambda q: (sum(1 for r in q if r['아연(mg_kg)'].strip() and float(r['아연(mg_kg)']) < 10), sum(1 for r in q if r['아연(mg_kg)'].strip()))
+        self.assertEqual(low([r for i, r in enumerate(rows) if i in compare.ODD_ROWS]), (282, 469))
+        self.assertEqual(low([r for i, r in enumerate(rows) if i not in compare.ODD_ROWS]), (6, 2330))
+        self.assertEqual(len({(r['지점명칭'], r['목적']) for i, r in enumerate(rows) if i in compare.ODD_ROWS}), 297)
     def test_result_is_current(self): self.assertEqual(json.loads(json.dumps(build.summary())), D)
     def test_gyeonggi_announcement(self):
         got = {(r['목적'][:3], r[k]) for r in count.load() for n in count.exceeded(r) for k in r if k.startswith(n)}
