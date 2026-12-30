@@ -20,16 +20,18 @@ main{max-width:720px;margin:auto;padding:32px 18px 60px}h1{font-size:1.75rem;lin
 <figure><div class="key"><span><i style="background:var(--a)"></i>지금 쓰임의 기준을 넘은 비율</span><span><i style="background:var(--b)"></i>1지역(집·공원) 기준을 대면</span></div><div id="bars"></div>
 <figcaption>2024년, 조사한 곳이 50곳 이상인 종류. 경기도와 카드뮴은 뺐습니다(까닭은 아래에).</figcaption></figure>
 <p>어린이 놀이시설과 공장은 지금 기준으로는 똑같이 0.6%가 넘습니다. 하지만 같은 잣대를 대면 0.6%와 12.5%입니다. 초과율만 보고 두 곳이 비슷하게 깨끗하다거나 비슷하게 오염됐다고 말할 수 없습니다.</p>
-<h2>2010년에도 그랬을까</h2>
-<p>2010년 보고서의 시료 3,213개를 같은 방법으로 세었습니다. 1지역 기준을 넘는 비율입니다.</p>
-<div class="tb"><table><thead><tr><th>종류</th><th>2010년</th><th>2024년</th></tr></thead><tbody id="years"></tbody></table></div>
-<p class="note">두 해의 종류 이름과 고른 곳이 달라, 늘었는지 줄었는지는 이 표로 알 수 없습니다. 볼 것은 두 해 모두 공장·교통·폐기물·고철 땅이 놀이시설보다 훨씬 높다는 점입니다.</p>
+<h2>15년 내내 그랬습니다</h2>
+<p>2010년부터 2024년까지 해마다 같은 방법으로 세었습니다. 1지역 기준을 넘는 비율은 공장이 7.7~17.8%, 어린이 놀이시설이 0.4~2.2%로, 한 해도 뒤집히지 않았습니다. 3지역 땅 전체는 11.4~19.7%였고, 같은 땅이 지금 쓰임의 기준을 넘은 비율은 0.6~2.5%였습니다(2012~2024년).</p>
+<figure><svg id="line" viewBox="0 0 680 270" role="img" aria-label="공장과 어린이 놀이시설에서 1지역 기준을 넘는 비율, 2010~2024년. 숫자는 아래 표에 있습니다" style="width:100%;height:auto;overflow:visible"></svg>
+<figcaption id="tip">1지역 기준을 넘는 비율. 점에 마우스를 올리면 숫자가 보입니다.</figcaption></figure>
+<details><summary>해마다의 숫자 보기</summary><div class="tb"><table><thead id="yh"></thead><tbody id="years"></tbody></table></div></details>
+<p class="note">해마다 고른 곳이 달라 늘었는지 줄었는지는 알 수 없습니다. 2018년은 자료가 다른 해의 3분의 1입니다.</p>
 <h2>누구에게 쓸모가 있나</h2>
 <ul><li><strong>공장이나 주차장 터를 집, 학교, 공원으로 바꾸려는 분:</strong> 예전 조사 결과가 있으면 '적합'이라는 말만 보지 말고 측정값을 1지역 기준과 견주어 보세요. 아연부터 보면 좋습니다. 1지역 기준을 넘는 곳에서 가장 자주 나온 물질입니다.</li>
 <li><strong>조사 결과를 알리는 분:</strong> 초과율과 함께 어느 지역 기준인지 적으면 오해가 줄어듭니다.</li></ul>
 <p>법에서도 정화 명령을 할 때 쓰임을 바꾸는 공사가 이미 시작된 경우 등에는 바뀔 쓰임의 기준을 씁니다(토양환경보전법 시행규칙 별표 3 비고 6). 실제 절차는 시·군·구 환경 부서에 확인하세요.</p>
 <h2>경기도를 뺀 까닭</h2>
-<p>2024년 원자료의 경기도 시료는 아연의 60%(469개 중 282개)가 10 mg/kg 미만입니다. 다른 시도에서는 0.3%(2,330개 중 6개)뿐이고, 2010년 경기도의 가운데값은 87이었습니다. 입력이나 단위의 문제로 보이지만 까닭은 확인하지 못했습니다. 넣어서 세면 3지역의 14.5%가 13.2%로 내려갑니다. 이 자료를 쓰는 분은 경기도의 중금속 값을 조심해서 보세요.</p>
+<p>2024년 원자료의 경기도 시료는 아연의 60%(469개 중 282개)가 10 mg/kg 미만입니다. 다른 시도에서는 0.3%(2,330개 중 6개)뿐이고, 2010년 경기도의 가운데값은 87이었습니다. 앞선 14년 자료에서는 시료 100개마다 끊어 보아도 이런 값이 12%를 넘은 적이 없습니다. 입력이나 단위의 문제로 보이지만 까닭은 확인하지 못했습니다. 넣어서 세면 3지역의 14.5%가 13.2%로 내려갑니다. 이 자료를 쓰는 분은 경기도의 중금속 값을 조심해서 보세요.</p>
 <h2>카드뮴을 뺀 까닭</h2>
 <p>2024년 자료의 카드뮴은 자료의 구간마다 크게 다릅니다. 놀이터까지 거의 0인 구간이 있고, 놀이터도 가운데값이 3.5인 구간이 있습니다. 땅의 차이가 아니라 분석한 곳의 차이일 수 있어 뺐습니다. 넣으면 3지역 땅의 14.5%가 20.0%로 올라가고, 결론은 같습니다.</p>
 <h2>한계</h2>
@@ -40,14 +42,17 @@ main{max-width:720px;margin:auto;padding:32px 18px 60px}h1{font-size:1.75rem;lin
 <li>지점은 이름과 종류로 묶어 셌기 때문에 공식 지점 수와 조금 다를 수 있습니다. 지점 이름은 싣지 않습니다.</li></ul>
 <h2>맞는지 확인한 방법</h2>
 <ul><li>2024년 경기도가 따로 발표한 초과 3건의 측정값(아연 652.1, 석유류 5,487과 2,218)이 제가 찾은 값과 같습니다.</li>
-<li>2010년은 시료 수와 물질별 최대값이 보고서와 같습니다.</li></ul>
-<p class="note">자료: <a href="https://www.data.go.kr/data/15051962/fileData.do">국립환경과학원 토양오염실태조사(2024)</a>, <a href="https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2790">e-나라지표의 2010년 결과 보고서</a>, <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=171667639">우려기준(별표 3)</a>, <a href="https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=64330">경기도 발표</a>. 코드와 계산: <a href="https://github.com/iamtalker/soil-standard-gap">GitHub</a>. 틀린 곳은 <a href="https://github.com/iamtalker/soil-standard-gap/issues">이슈</a>로 알려 주세요.</p>
+<li>2010년은 결과 보고서의 표를 따로 읽어 견주었습니다. 공장은 보고서에서 11.0%, 원자료에서 11.3%입니다.</li></ul>
+<p class="note">자료: <a href="https://www.data.go.kr/data/15051962/fileData.do">국립환경과학원 토양오염실태조사(2010~2024년 파일)</a>, <a href="https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2790">e-나라지표의 2010년 결과 보고서</a>, <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=171667639">우려기준(별표 3)</a>, <a href="https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=64330">경기도 발표</a>. 코드와 계산: <a href="https://github.com/iamtalker/soil-standard-gap">GitHub</a>. 틀린 곳은 <a href="https://github.com/iamtalker/soil-standard-gap/issues">이슈</a>로 알려 주세요.</p>
 </main><script>
 fetch('data/result.json').then(r=>r.json()).then(d=>{
 const pc=(a,n)=>(100*a/n).toFixed(1)+'%',Y=d['2024'],max=20;
 const bar=(c,a,n)=>`<div class="bar"><span style="width:${100*a/n/max*80}%;background:var(${c})"></span>${pc(a,n)}</div>`;
-document.getElementById('bars').innerHTML=Object.entries(Y).sort((a,b)=>b[1].strict/b[1].n-a[1].strict/a[1].n).map(([k,x])=>`<div class="row" title="${k}: ${x.n}곳 중 지금 기준 ${x.own}곳, 1지역 기준 ${x.strict}곳"><b>${k}</b> <small>${x.n}곳 중 ${x.own}곳 → ${x.strict}곳</small>${bar('--a',x.own,x.n)}${bar('--b',x.strict,x.n)}</div>`).join('');
-const P=[['공장','공장 및 공업지역','산업단지 및 공장지역'],['교통 시설','교통관련시설지역','교통관련시설지역'],['폐기물','폐기물 적치·매립·소각 지역','폐기물 처리 및 재활용 관련 지역'],['고철·원광석','원광석·고철 야적지역','원광석·고철 등의 보관·사용지역'],['어린이 놀이시설','어린이 놀이터지역','어린이 놀이시설지역']];
-const c=x=>`${pc(x.strict,x.n)} (${x.strict}/${x.n})`;
-document.getElementById('years').innerHTML=P.map(([n,a,b])=>`<tr><td>${n}</td><td>${c(d['2010'][a])}</td><td>${c(Y[b])}</td></tr>`).join('')});
+document.getElementById('bars').innerHTML=Object.entries(Y).sort((a,b)=>b[1].strict/b[1].n-a[1].strict/a[1].n).map(([k,x])=>`<div class="row" title="${k}: ${x.n}곳 중 지금 기준 ${x.own}곳, 1지역 기준 ${x.strict}곳"><b>${k}</b> <small>${x.n}곳 중 ${x.own}곳 → ${x.strict}곳</small>${bar('--a',x.own,x.n)}${bar('--b',x.strict,x.n)}</div>`).join('');});
+fetch('data/years.json').then(r=>r.json()).then(Y=>{const $=i=>document.getElementById(i),ys=Object.keys(Y),X=i=>40+i*39,V=p=>230-p*11,pc=v=>(100*v[1]/v[0]).toFixed(1)+'%';
+let h=[0,5,10,15,20].map(p=>`<line x1="40" x2="590" y1="${V(p)}" y2="${V(p)}" stroke="var(--line)"/><text x="32" y="${V(p)+4}" text-anchor="end">${p}%</text>`).join('')+ys.map((y,i)=>i%2?'':`<text x="${X(i)}" y="254" text-anchor="middle">${y}</text>`).join('');
+for(const [k,c] of [['공장','var(--b)'],['어린이 놀이시설','var(--sub)']]){const q=ys.map((y,i)=>[X(i),V(100*Y[y][k][1]/Y[y][k][0])]);h+=`<polyline points="${q.join(' ')}" fill="none" stroke="${c}" stroke-width="2"/>`+q.map(([x,v],i)=>`<g><circle cx="${x}" cy="${v}" r="14" fill="transparent"/><circle cx="${x}" cy="${v}" r="4" fill="${c}" stroke="var(--bg)" stroke-width="2"/><title>${ys[i]}년 ${k} ${pc(Y[ys[i]][k])} (${Y[ys[i]][k][0]}곳 중 ${Y[ys[i]][k][1]}곳)</title></g>`).join('')+`<text x="${q[14][0]+10}" y="${q[14][1]+4}" style="fill:var(--ink)">${k==='공장'?k:'놀이시설'}</text>`}
+$('line').innerHTML=`<style>#line text{fill:var(--sub);font-size:14px}@media(max-width:520px){#line text{font-size:21px}}</style>`+h;
+const K=['공장','교통 시설','폐기물','고철·원광석','어린이 놀이시설'];$('yh').innerHTML='<tr><th>해</th>'+K.map(k=>`<th>${k}</th>`).join('')+'</tr>';
+$('years').innerHTML=ys.map(y=>`<tr><td>${y}</td>`+K.map(k=>`<td title="${Y[y][k][0]}곳 중 ${Y[y][k][1]}곳">${pc(Y[y][k])}</td>`).join('')+'</tr>').join('')});
 </script></body></html>

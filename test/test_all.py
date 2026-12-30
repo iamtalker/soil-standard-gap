@@ -15,11 +15,18 @@ class Limits(unittest.TestCase):
 class Text(unittest.TestCase):
     def test_numbers_in_readme(self):
         t = (ROOT / 'README.md').read_text(encoding='utf-8')
-        pairs = [('공장 및 공업지역', '산업단지 및 공장지역'), ('교통관련시설지역',) * 2, ('폐기물 적치·매립·소각 지역', '폐기물 처리 및 재활용 관련 지역'),
-                 ('원광석·고철 야적지역', '원광석·고철 등의 보관·사용지역'), ('어린이 놀이터지역', '어린이 놀이시설지역')]
-        for a, b in pairs:
-            f = lambda x: f"{100*x['strict']/x['n']:.1f}% ({x['strict']}/{x['n']})"
-            self.assertIn(f(D['2010'][a]) + ' | ' + f(D['2024'][b]), t)
+        Y = json.loads((ROOT / 'data/years.json').read_text(encoding='utf-8')); self.assertEqual(len(Y), 15)
+        for y, d in Y.items():
+            for k in ('공장', '교통 시설', '폐기물', '고철·원광석', '어린이 놀이시설'): self.assertIn(f"{100*d[k][1]/d[k][0]:.1f}% ({d[k][1]}/{d[k][0]})", t)
+            self.assertGreater(d['공장'][1] / d['공장'][0], 3 * d['어린이 놀이시설'][1] / d['어린이 놀이시설'][0])
+        page = (ROOT / 'index.html').read_text(encoding='utf-8')
+        for k, i in (('공장', 1), ('어린이 놀이시설', 1), ('3지역', 1), ('3지역', 2)):
+            q = [100 * d[k][i] / d[k][0] for d in Y.values() if d[k]]; s = f'{min(q):.1f}~{max(q):.1f}%'
+            self.assertIn(s, t); self.assertIn(s, page)
+        self.assertEqual(max(d['low_zinc'] for y, d in Y.items() if y != '2024'), 12); self.assertGreater(Y['2024']['low_zinc'], 70)
+        # 따로 짠 build.py의 2024년 합계와 같아야 한다
+        for a, b in (('공장', '산업단지 및 공장지역'), ('어린이 놀이시설', '어린이 놀이시설지역')): self.assertEqual(Y['2024'][a], [D['2024'][b]['n'], D['2024'][b]['strict']])
+        self.assertEqual(Y['2024']['3지역'], [890, 129, 8])
         z = D['zones']['3']; self.assertEqual((z['n'], z['own'], z['strict'], round(100*z['strict_cd']/z['n'], 1)), (890, 8, 129, 20.0))
 @unittest.skipUnless(RAW, '원자료 없음')
 class Raw(unittest.TestCase):
