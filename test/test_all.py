@@ -1,0 +1,42 @@
+import json, re, sys, unittest
+from pathlib import Path
+ROOT = Path(__file__).parent.parent; sys.path.insert(0, str(ROOT))
+import build, compare, count
+D = json.loads((ROOT / 'data/result.json').read_text(encoding='utf-8'))
+RAW = (ROOT / 'work/vol/15051962.raw').exists() and (ROOT / 'work/2010.json').exists()
+class Limits(unittest.TestCase):
+    def test_zone_changes_result(self):
+        self.assertEqual(compare.over({'아연': 652.1}, 1, True), {'아연'}); self.assertEqual(compare.over({'아연': 652.1}, 2, True), set())
+        self.assertEqual(compare.over({'아연': 300}, 0, True), set())
+    def test_fluorine_change(self):
+        self.assertEqual(compare.over({'불소': 500}, 0, True), set()); self.assertEqual(compare.over({'불소': 500}, 0, False), {'불소'})
+    def test_stricter_zone_is_never_looser(self):
+        for a, b, c in list(count.LIMITS.values()) + [count.FLUORINE_NEW]: self.assertTrue(a <= b <= c)
+class Text(unittest.TestCase):
+    def test_numbers_in_readme(self):
+        t = (ROOT / 'README.md').read_text(encoding='utf-8')
+        pairs = [('공장 및 공업지역', '산업단지 및 공장지역'), ('교통관련시설지역',) * 2, ('폐기물 적치·매립·소각 지역', '폐기물 처리 및 재활용 관련 지역'),
+                 ('원광석·고철 야적지역', '원광석·고철 등의 보관·사용지역'), ('어린이 놀이터지역', '어린이 놀이시설지역')]
+        for a, b in pairs:
+            f = lambda x: f"{100*x['strict']/x['n']:.1f}% ({x['strict']}/{x['n']})"
+            self.assertIn(f(D['2010'][a]) + ' | ' + f(D['2024'][b]), t)
+        z = D['zones']['3']; self.assertEqual((z['n'], z['own'], z['strict'], round(100*z['strict_cd']/z['n'], 1)), (1087, 10, 143, 17.7))
+@unittest.skipUnless(RAW, '원자료 없음')
+class Raw(unittest.TestCase):
+    def test_result_is_current(self): self.assertEqual(json.loads(json.dumps(build.summary())), D)
+    def test_gyeonggi_announcement(self):
+        got = {(r['목적'][:3], r[k]) for r in count.load() for n in count.exceeded(r) for k in r if k.startswith(n)}
+        for x in (('폐기물', '652.1'), ('산업단', '5487'), ('교통관', '2218')): self.assertIn(x, got)
+    def test_2010_against_report(self):
+        rs = json.loads((ROOT / 'work/2010.json').read_text(encoding='utf-8')); self.assertEqual(len(rs), 3213)
+        top = lambda k: max(r[k] or 0 for r in rs)
+        for k, v in {'카드뮴': 432.5, '구리': 5591.33, '비소': 1689.906, '수은': 5.459, '납': 4375.5, '6가크롬': 10.5, '아연': 17492, '니켈': 311.378, '불소': 4357.5, '시안': 6.889}.items(): self.assertEqual(top(k), v)
+    def test_official_count_of_old_and_new_limits(self):
+        rows = count.load(); f = lambda n: sum(1 for v in count.sites(rows, fluorine=n).values() if v)
+        self.assertEqual((f(None), f(count.FLUORINE_NEW)), (38, 30))
+    def test_top_substance_is_zinc(self):
+        for y in (2010, 2024):
+            c = {}
+            for _, (x, m, top) in compare.table(y, skip=('카드뮴',)).items():
+                for p, n in top: c[p] = c.get(p, 0) + n
+            self.assertEqual(max(c, key=c.get), '아연')
