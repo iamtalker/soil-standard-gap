@@ -44,6 +44,12 @@ class Cut(unittest.TestCase):
     def test_edge(self):
         import cut
         self.assertEqual(cut.edge([(1, .8), (1, .81), (2, 1), (2, 1.01), (3, 1.2), (3, 1.21)], 50)[:2], [2, 2])
+    def test_resurvey_rule_does_not_explain(self):
+        import cut
+        self.assertEqual(cut.plain('㈜가나 다'), cut.plain('가나다(주)'))
+        f = self.K['first']; self.assertEqual(f, [461, 65, [.11, .18]]); self.assertLess(f[2][1], self.K['other'][2][0])
+        page = (ROOT / 'index.html').read_text(encoding='utf-8'); t = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('0.8~1.0배 461개, 1.0~1.2배 65개', page); self.assertIn('461개와 65개로 0.14(0.11~0.18)', t)
     def test_cut_only_at_own_limit(self):
         a, b = self.K['own'], self.K['other']
         self.assertEqual((a, b), ([905, 117, [.1, .16]], [1208, 732, [.55, .66]])); self.assertLess(a[2][1], b[2][0])  # 세기 전에 정한 기준
