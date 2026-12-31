@@ -87,3 +87,7 @@ class Raw(unittest.TestCase):
             for _, (x, m, top) in compare.table(y, skip=('카드뮴',)).items():
                 for p, n in top: c[p] = c.get(p, 0) + n
             self.assertEqual(max(c, key=c.get), '아연')
+
+
+if __name__ == '__main__':
+    unittest.main()
