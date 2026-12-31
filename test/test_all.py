@@ -39,6 +39,24 @@ class Fair(unittest.TestCase):
         _, _, a, b = self.F['금속 일곱']; self.assertEqual((round(100*a[1]/a[0], 1), round(100*b[1]/b[0], 1)), (10.9, 1.0))
         self.assertIn('공장 10.9%, 놀이시설 1.0%', page); self.assertEqual(self.F['같은 시군구'][:2], [10.9, [8.8, 13.4]]); self.assertIn('8.8~13.4', page)
         for v in self.F.values(): self.assertIn(str(v[0]), t)
+class Cut(unittest.TestCase):
+    K = json.loads((ROOT / 'data/cut.json').read_text(encoding='utf-8'))
+    def test_edge(self):
+        import cut
+        self.assertEqual(cut.edge([(1, .8), (1, .81), (2, 1), (2, 1.01), (3, 1.2), (3, 1.21)], 50)[:2], [2, 2])
+    def test_cut_only_at_own_limit(self):
+        a, b = self.K['own'], self.K['other']
+        self.assertEqual((a, b), ([905, 117, [.1, .16]], [1208, 732, [.55, .66]])); self.assertLess(a[2][1], b[2][0])  # 세기 전에 정한 기준
+        self.assertEqual((sum(self.K['steps']['own'][3:5]), sum(self.K['steps']['other'][5:7])), (905, 732))
+    def test_text(self):
+        page = (ROOT / 'index.html').read_text(encoding='utf-8'); t = (ROOT / 'README.md').read_text(encoding='utf-8')
+        for k in ('own', 'other'):
+            for i, x in enumerate(self.K['steps'][k][2:7]): self.assertRegex(page, f'<td>(<strong>)?{x:,}(</strong>)?</td>')
+        for x in self.K['lines'].values():
+            a, b = (v[1] / v[0] for v in x.values()); self.assertIn(f'<td>{100*a:.1f}%</td><td>{100*b:.1f}%</td><td>{a/b:.1f}배</td>', page)
+        for s in ('424개', '52개', '530개', '403개'): self.assertIn(s, page); self.assertIn(s, t)
+        for s in ('18.9%', '5.9%', '3.2배', '11.4배'): self.assertIn(s, t)
+
 @unittest.skipUnless(RAW, '원자료 없음')
 class Raw(unittest.TestCase):
     def test_odd_rows_are_the_odd_ones(self):
