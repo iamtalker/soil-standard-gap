@@ -28,6 +28,17 @@ class Text(unittest.TestCase):
         for a, b in (('공장', '산업단지 및 공장지역'), ('어린이 놀이시설', '어린이 놀이시설지역')): self.assertEqual(Y['2024'][a], [D['2024'][b]['n'], D['2024'][b]['strict']])
         self.assertEqual(Y['2024']['3지역'], [890, 129, 8])
         z = D['zones']['3']; self.assertEqual((z['n'], z['own'], z['strict'], round(100*z['strict_cd']/z['n'], 1)), (890, 8, 129, 20.0))
+class Fair(unittest.TestCase):
+    F = json.loads((ROOT / 'data/fair.json').read_text(encoding='utf-8'))
+    def test_every_check_holds(self):
+        self.assertEqual(len(self.F), 4)
+        for k, (d, (lo, hi), a, b) in self.F.items():
+            self.assertTrue(8 < lo < d < hi, k); self.assertGreater(a[1] / a[0], 5 * b[1] / b[0])
+    def test_numbers(self):
+        page = (ROOT / 'index.html').read_text(encoding='utf-8'); t = (ROOT / 'README.md').read_text(encoding='utf-8')
+        _, _, a, b = self.F['금속 일곱']; self.assertEqual((round(100*a[1]/a[0], 1), round(100*b[1]/b[0], 1)), (10.9, 1.0))
+        self.assertIn('공장 10.9%, 놀이시설 1.0%', page); self.assertEqual(self.F['같은 시군구'][:2], [10.9, [8.8, 13.4]]); self.assertIn('8.8~13.4', page)
+        for v in self.F.values(): self.assertIn(str(v[0]), t)
 @unittest.skipUnless(RAW, '원자료 없음')
 class Raw(unittest.TestCase):
     def test_odd_rows_are_the_odd_ones(self):
