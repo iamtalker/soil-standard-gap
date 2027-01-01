@@ -63,6 +63,18 @@ class Cut(unittest.TestCase):
         for s in ('424개', '52개', '530개', '403개'): self.assertIn(s, page); self.assertIn(s, t)
         for s in ('18.9%', '5.9%', '3.2배', '11.4배'): self.assertIn(s, t)
 
+class Period(unittest.TestCase):
+    def test_both_findings_hold_in_every_period(self):
+        P = json.loads((ROOT / 'data/period.json').read_text(encoding='utf-8')); K = json.loads((ROOT / 'data/cut.json').read_text(encoding='utf-8'))
+        page = (ROOT / 'index.html').read_text(encoding='utf-8'); t = (ROOT / 'README.md').read_text(encoding='utf-8'); ratio = []
+        for x in P.values():
+            self.assertLess(x['own'][2][1], x['other'][2][0]); (n, a), (m, b) = x['line']; ratio.append(a / n / (b / m))  # 세기 전에 정한 기준
+        self.assertGreater(min(ratio), 2)
+        for k in ('own', 'other'):
+            self.assertEqual([sum(x[k][i] for x in P.values()) for i in (0, 1)], K[k][:2])
+            self.assertIn(', '.join(f'{x[k][1] / x[k][0]:.2f}' for x in P.values()), t)
+        s = ', '.join(f'{r:.1f}배' for r in ratio); self.assertIn(s, page); self.assertIn(s, t)
+
 @unittest.skipUnless(RAW, '원자료 없음')
 class Raw(unittest.TestCase):
     def test_odd_rows_are_the_odd_ones(self):
